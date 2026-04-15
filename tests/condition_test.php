@@ -93,7 +93,7 @@ class condition_test extends advanced_testcase {
         $selfplugin->update_status($selfenrolinstance, ENROL_INSTANCE_ENABLED);
 
         // Create condition: enrolment method must be manual.
-        $cond = new condition((object) array('id' => (int) $manualenrolinstance->id));
+        $cond = new condition((object) ['id' => (int) $manualenrolinstance->id]);
 
         // Check if available for a manual enrolled user when the condition is manual enrolment.
         $this->assertTrue($cond->is_available(false, $info, true, $manualuser->id));
@@ -143,7 +143,7 @@ class condition_test extends advanced_testcase {
      */
     public function test_constructor() {
         // Invalid id (not int).
-        $structure = (object) array('id' => 'bourne');
+        $structure = (object) ['id' => 'bourne'];
         try {
             $cond = new condition($structure);
             $this->fail();
@@ -161,12 +161,12 @@ class condition_test extends advanced_testcase {
      * Tests the save() function.
      */
     public function test_save() {
-        $structure = (object) array('id' => 123);
+        $structure = (object) ['id' => 123];
         $cond = new condition($structure);
         $structure->type = 'activeenrol';
         $this->assertEquals($structure, $cond->save());
 
-        $structure = (object) array();
+        $structure = (object) [];
         $cond = new condition($structure);
         $structure->type = 'activeenrol';
         $this->assertEquals($structure, $cond->save());

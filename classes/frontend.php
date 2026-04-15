@@ -56,13 +56,13 @@ class frontend extends \core_availability\frontend {
         $enrolmentinstances = $manager->get_enrolment_instances(true);
         $enrolmentmethodnames = $manager->get_enrolment_instance_names(true);
         // Change to JS array format and return.
-        $jsarray = array();
+        $jsarray = [];
         $context = \context_course::instance($course->id);
         foreach ($enrolmentinstances as $rec) {
-            $jsarray[] = (object) array('id' => $rec->id, 'name' =>
-                    format_string($enrolmentmethodnames[$rec->id], true, array('context' => $context)));
+            $jsarray[] = (object) ['id' => $rec->id, 'name' =>
+                    format_string($enrolmentmethodnames[$rec->id], true, ['context' => $context])];
         }
-        return array($jsarray);
+        return [$jsarray];
     }
 
     /**
@@ -95,6 +95,6 @@ class frontend extends \core_availability\frontend {
     }
 
     protected function get_javascript_strings() {
-        return array('enabled', 'any', 'valid');
+        return ['enabled', 'any', 'valid'];
     }
 }

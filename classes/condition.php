@@ -72,7 +72,7 @@ class condition extends \core_availability\condition {
      * @return object|\stdClass $result
      */
     public function save() {
-        $result = (object) array('type' => 'activeenrol');
+        $result = (object) ['type' => 'activeenrol'];
         if ($this->activeenrolid) {
             $result->id = $this->activeenrolid;
         }
@@ -103,7 +103,7 @@ class condition extends \core_availability\condition {
         $userenrolids = array_column($userenrolments , 'enrolid');
 
         if (!in_array($this->activeenrolid, $userenrolids)) {
-            // If non exist matching... 
+            // If non exist matching...
             $allow = false;
         } else {
             switch ($this->activeenrolvalid) {
@@ -205,7 +205,7 @@ class condition extends \core_availability\condition {
     /**
      * was introduced later in 3.11 in the core class.
      */
-    public static function description_format_string(string $str) : string {
+    public static function description_format_string(string $str): string {
         return format_string($str);
     }
 
@@ -239,7 +239,7 @@ class condition extends \core_availability\condition {
             // If we are on the same course (e.g. duplicate) then we can just
             // use the existing one.
             if ($DB->record_exists('enrol',
-                    array('id' => $this->activeenrolid, 'courseid' => $courseid))) {
+                    ['id' => $this->activeenrolid, 'courseid' => $courseid])) {
                 return false;
             }
             // Otherwise it's a warning.
@@ -286,7 +286,7 @@ class condition extends \core_availability\condition {
         // List users for this course who match the condition.
 
         // Filter the user list.
-        $result = array();
+        $result = [];
         foreach ($users as $id => $user) {
             $userenrolments = $this->get_user_enrolments($course, $id);
             $allow = false;
@@ -301,7 +301,7 @@ class condition extends \core_availability\condition {
                             break;
                         }
                         case 'valid': {
-                            if ($userenrolment->status == 0 && 
+                            if ($userenrolment->status == 0 &&
                                 $userenrolment->datestart > time() &&
                                     ($userenrolment->dateend <= time() || $userenrolment->dateend == 0)
                                 ) {
