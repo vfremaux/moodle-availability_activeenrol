@@ -40,3 +40,7 @@ Because of that, availability_enrolmentmethod can't be used to hide activities /
 ## License
 
 Licensed under the [GNU GPL License](http://www.gnu.org/copyleft/gpl.html).
+
+2025022100 (X.X.0002) : Coding style: the PSR12 operator spacing rules are now disabled at the top of the PHP files, as string concatenations are
+written without spaces. No functional change.
+Coding style: the header docblock of the PHP files is now followed by a single blank line.

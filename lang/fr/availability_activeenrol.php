@@ -22,6 +22,10 @@
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+
 $string['description'] = 'Seuls les étudiants inscrits selon cette modalité d\'inscription peuvent accéder au contenu (avec option de validité).';
 $string['missing'] = '(Modalité d\'inscription manquante)';
 $string['pluginname'] = 'Restriction par inscription avec critère de validité';
