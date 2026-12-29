@@ -27,6 +27,7 @@ namespace availability_activeenrol;
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -36,7 +37,7 @@ use core_availability\info;
 use course_enrolment_manager;
 use dml_exception;
 
-require_once($CFG->dirroot . '/enrol/locallib.php');
+require_once($CFG->dirroot.'/enrol/locallib.php');
 
 
 /**
@@ -45,6 +46,7 @@ require_once($CFG->dirroot . '/enrol/locallib.php');
  * @package availability_activeenrol
  * @copyright 2022 Jorge C.
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @SuppressWarnings(PHPMD.ExcessiveClassComplexity)
  */
 class condition extends \core_availability\condition {
 
@@ -77,7 +79,7 @@ class condition extends \core_availability\condition {
      * @return object|\stdClass $result
      */
     public function save() {
-        $result = (object) array('type' => 'activeenrol');
+        $result = (object) ['type' => 'activeenrol'];
         if ($this->activeenrolid) {
             $result->id = $this->activeenrolid;
         }
@@ -96,10 +98,10 @@ class condition extends \core_availability\condition {
      * @param int                     $userid
      *
      * @return bool
+     * @SuppressWarnings(PHPMD.CyclomaticComplexity)
+     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function is_available($not, info $info, $grabthelot, $userid) {
-        global $DB;
-
         $course = $info->get_course();
 
         $allow = true;
@@ -108,7 +110,7 @@ class condition extends \core_availability\condition {
         $userenrolids = array_column($userenrolments , 'enrolid');
 
         if (!in_array($this->activeenrolid, $userenrolids)) {
-            // If non exist matching... 
+            // If non exist matching...
             $allow = false;
         } else {
             switch ($this->activeenrolvalid) {
@@ -147,6 +149,7 @@ class condition extends \core_availability\condition {
      *
      * @return string
      * @throws coding_exception
+     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function get_description($full, $not, info $info) {
         global $PAGE;
@@ -182,6 +185,9 @@ class condition extends \core_availability\condition {
 
     /**
      * Get all enrolments, valid or not, active or not.
+     * @param object $course
+     * @param int $userid
+     * @return array
      */
     protected function get_user_enrolments($course, $userid) {
         global $DB;
@@ -208,9 +214,11 @@ class condition extends \core_availability\condition {
     }
 
     /**
-     * was introduced later in 3.11 in the core class.
+     * Was introduced later in 3.11 in the core class.
+     * @param string $str
+     * @return string
      */
-    public static function description_format_string(string $str) : string {
+    public static function description_format_string(string $str): string {
         return format_string($str);
     }
 
@@ -220,7 +228,7 @@ class condition extends \core_availability\condition {
      * @return string
      */
     protected function get_debug_string() {
-        return $this->activeenrolid ? '#' . $this->activeenrolid : 'any';
+        return $this->activeenrolid ? '#'.$this->activeenrolid : 'any';
     }
 
     /**
@@ -244,12 +252,12 @@ class condition extends \core_availability\condition {
             // If we are on the same course (e.g. duplicate) then we can just
             // use the existing one.
             if ($DB->record_exists('enrol',
-                    array('id' => $this->activeenrolid, 'courseid' => $courseid))) {
+                    ['id' => $this->activeenrolid, 'courseid' => $courseid])) {
                 return false;
             }
             // Otherwise it's a warning.
             $this->activeenrolid = -1;
-            $logger->process('Restored item (' . $name .
+            $logger->process('Restored item ('.$name.
                     ') has availability condition on enrolment method that was not restored',
                     \backup::LOG_WARNING);
         } else {
@@ -277,11 +285,11 @@ class condition extends \core_availability\condition {
      * @param info $info Info about current context
      * @param capability_checker $checker Capability checker
      * @return array Filtered version of input array
+     * @SuppressWarnings(PHPMD.CyclomaticComplexity)
+     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function filter_user_list(array $users, $not, info $info,
             \core_availability\capability_checker $checker) {
-        global $PAGE;
-
         // If the array is empty already, just return it.
         if (!$users) {
             return $users;
@@ -291,7 +299,7 @@ class condition extends \core_availability\condition {
         // List users for this course who match the condition.
 
         // Filter the user list.
-        $result = array();
+        $result = [];
         foreach ($users as $id => $user) {
             $userenrolments = $this->get_user_enrolments($course, $id);
             $allow = false;
@@ -306,7 +314,7 @@ class condition extends \core_availability\condition {
                             break;
                         }
                         case 'valid': {
-                            if ($userenrolment->status == 0 && 
+                            if ($userenrolment->status == 0 &&
                                 $userenrolment->datestart > time() &&
                                     ($userenrolment->dateend <= time() || $userenrolment->dateend == 0)
                                 ) {

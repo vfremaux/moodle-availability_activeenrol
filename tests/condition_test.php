@@ -36,7 +36,7 @@ use course_enrolment_manager;
 defined('MOODLE_INTERNAL') || die();
 
 global $CFG;
-require_once($CFG->dirroot . '/enrol/locallib.php');
+require_once($CFG->dirroot.'/enrol/locallib.php');
 
 
 /**
@@ -46,14 +46,15 @@ require_once($CFG->dirroot . '/enrol/locallib.php');
  * @copyright 2022 Jorge C.
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class condition_test extends advanced_testcase {
+final class condition_test extends advanced_testcase {
     /**
      * Load required classes.
      */
     public function setUp(): void {
         // Load the mock info class so that it can be used.
         global $CFG;
-        require_once($CFG->dirroot . '/availability/tests/fixtures/mock_info.php');
+        require_once($CFG->dirroot.'/availability/tests/fixtures/mock_info.php');
+        parent::setUp();
     }
 
     /**
@@ -63,7 +64,7 @@ class condition_test extends advanced_testcase {
      * @covers \availability_activeenrol\condition::get_description()
      * @throws coding_exception
      */
-    public function test_usage() {
+    public function test_usage(): void {
         global $CFG, $PAGE;
         $this->resetAfterTest();
         $CFG->enableavailability = true;
@@ -98,7 +99,7 @@ class condition_test extends advanced_testcase {
         $selfplugin->update_status($selfenrolinstance, ENROL_INSTANCE_ENABLED);
 
         // Create condition: enrolment method must be manual.
-        $cond = new condition((object) array('id' => (int) $manualenrolinstance->id));
+        $cond = new condition((object) ['id' => (int) $manualenrolinstance->id]);
 
         // Check if available for a manual enrolled user when the condition is manual enrolment.
         $this->assertTrue($cond->is_available(false, $info, true, $manualuser->id));
@@ -133,22 +134,23 @@ class condition_test extends advanced_testcase {
 
         // TODO:
         // Tests to add :
-        // turn off the user's manual enrolment status to 1 and test again on 'enabled' condition option
+        // turn off the user's manual enrolment status to 1 and test again on 'enabled' condition option.
 
-        // Setup valid dates to enrol and test again on 'valid' condition
+        // Setup valid dates to enrol and test again on 'valid' condition.
 
-        // Setup invalid dates (out of 'now' range) to enrol and test again on 'valid' condition
+        // Setup invalid dates (out of 'now' range) to enrol and test again on 'valid' condition.
     }
 
     /**
      * Tests the constructor including error conditions. Also tests the
      * string conversion feature (intended for debugging only).
      *
+     * @covers \availability_activeenrol\condition::__construct()
      * @throws coding_exception
      */
-    public function test_constructor() {
+    public function test_constructor(): void {
         // Invalid id (not int).
-        $structure = (object) array('id' => 'bourne');
+        $structure = (object) ['id' => 'bourne'];
         try {
             $cond = new condition($structure);
             $this->fail();
@@ -164,14 +166,16 @@ class condition_test extends advanced_testcase {
 
     /**
      * Tests the save() function.
+     *
+     * @covers \availability_activeenrol\condition::save()
      */
-    public function test_save() {
-        $structure = (object) array('id' => 123);
+    public function test_save(): void {
+        $structure = (object) ['id' => 123];
         $cond = new condition($structure);
         $structure->type = 'activeenrol';
         $this->assertEquals($structure, $cond->save());
 
-        $structure = (object) array();
+        $structure = (object) [];
         $cond = new condition($structure);
         $structure->type = 'activeenrol';
         $this->assertEquals($structure, $cond->save());

@@ -18,7 +18,7 @@
  * Language strings.
  *
  * @package availability_activeenrol
- *
+ * @copyright 2022 Jorge C.
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
@@ -26,19 +26,19 @@
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
+$string['any'] = 'Enrolment method attached (any state)';
 $string['description'] = 'Allow only students who belong to a specified enrolment method with valid option.';
-$string['missing'] = '(Missing enrolment method)';
-$string['pluginname'] = 'Restriction by enrolment method with valid option';
+$string['enabled'] = 'Active enrolment method attached';
 $string['error_selectactiveenrol'] = 'You must select a enrolment method.';
 $string['error_selectstate'] = 'You must select a enrol state.';
-$string['requires_enrol'] = 'You are enrolled in <strong>{$a}</strong>';
-$string['requires_notenrol'] = 'You are not enrolled inhave <strong>{$a}</strong>';
-$string['requires_validenrol'] = 'You have valid enrollement in <strong>{$a}</strong>';
-$string['requires_notvalidenrol'] = 'You do not have valid enrollement in <strong>{$a}</strong>';
-$string['requires_enabledenrol'] = 'You have enrollement in enabled <strong>{$a}</strong>';
-$string['requires_notenabledenrol'] = 'You have not enrollement in enabled <strong>{$a}</strong>';
-$string['title'] = 'Enrolment method with valid option';
-$string['enabled'] = 'Active enrolment method attached';
-$string['valid'] = 'Active enrolment method with valid user enrolment';
-$string['any'] = 'Enrolment method attached (any state)';
+$string['missing'] = '(Missing enrolment method)';
+$string['pluginname'] = 'Restriction by enrolment method with valid option';
 $string['privacy:metadata'] = 'The Restriction by enrolment method plugin does not store any personal data.';
+$string['requires_enabledenrol'] = 'You have enrollement in enabled <strong>{$a}</strong>';
+$string['requires_enrol'] = 'You are enrolled in <strong>{$a}</strong>';
+$string['requires_notenabledenrol'] = 'You have not enrollement in enabled <strong>{$a}</strong>';
+$string['requires_notenrol'] = 'You are not enrolled inhave <strong>{$a}</strong>';
+$string['requires_notvalidenrol'] = 'You do not have valid enrollement in <strong>{$a}</strong>';
+$string['requires_validenrol'] = 'You have valid enrollement in <strong>{$a}</strong>';
+$string['title'] = 'Enrolment method with valid option';
+$string['valid'] = 'Active enrolment method with valid user enrolment';

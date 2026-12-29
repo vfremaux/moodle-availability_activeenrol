@@ -36,4 +36,4 @@ $plugin->release = '4.5.0 (Build 2023060900)';
 $plugin->maturity = MATURITY_STABLE;
 $plugin->supported = [401, 405];
 
-$plugin->codeincrement = '4.5.0002';
+$plugin->codeincrement = '4.5.0003';

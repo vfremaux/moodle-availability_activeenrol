@@ -3,7 +3,7 @@
  *
  * @module moodle-availability_activeenrol-form
  */
-// jshint unused:false, undef:false
+/* jshint unused:false, undef:false */
 
 M.availability_activeenrol = M.availability_activeenrol || {};
 
@@ -14,7 +14,7 @@ M.availability_activeenrol = M.availability_activeenrol || {};
 M.availability_activeenrol.form = Y.Object(M.core_availability.plugin);
 
 /**
- * activeenrols available for selection (alphabetical order).
+ * Activeenrols available for selection (alphabetical order).
  *
  * @property activeenrols
  * @type Array
@@ -91,7 +91,7 @@ M.availability_activeenrol.form.fillValue = function(value, node) {
         value.id = parseInt(selected, 10);
     }
 
-    var selected = node.one('select[name=valid]').get('value');
+    selected = node.one('select[name=valid]').get('value');
     value.valid = selected;
 };
 

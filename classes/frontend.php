@@ -28,11 +28,12 @@ namespace availability_activeenrol;
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
 
 defined('MOODLE_INTERNAL') || die();
 use course_enrolment_manager;
 
-require_once($CFG->dirroot . '/enrol/locallib.php');
+require_once($CFG->dirroot.'/enrol/locallib.php');
 
 /**
  * Front-end class.
@@ -51,22 +52,23 @@ class frontend extends \core_availability\frontend {
      * @param \section_info|null $section
      *
      * @return array
+     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
-    protected function get_javascript_init_params($course, \cm_info $cm = null,
-            \section_info $section = null) {
+    protected function get_javascript_init_params($course, ?\cm_info $cm = null,
+            ?\section_info $section = null) {
         global $PAGE;
 
         $manager = new course_enrolment_manager($PAGE, $course);
         $enrolmentinstances = $manager->get_enrolment_instances(true);
         $enrolmentmethodnames = $manager->get_enrolment_instance_names(true);
         // Change to JS array format and return.
-        $jsarray = array();
+        $jsarray = [];
         $context = \context_course::instance($course->id);
         foreach ($enrolmentinstances as $rec) {
-            $jsarray[] = (object) array('id' => $rec->id, 'name' =>
-                    format_string($enrolmentmethodnames[$rec->id], true, array('context' => $context)));
+            $jsarray[] = (object) ['id' => $rec->id, 'name' =>
+                    format_string($enrolmentmethodnames[$rec->id], true, ['context' => $context])];
         }
-        return array($jsarray);
+        return [$jsarray];
     }
 
     /**
@@ -91,14 +93,19 @@ class frontend extends \core_availability\frontend {
      * @param \section_info|null $section
      *
      * @return bool
+     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
-    protected function allow_add($course, \cm_info $cm = null,
-            \section_info $section = null) {
+    protected function allow_add($course, ?\cm_info $cm = null,
+            ?\section_info $section = null) {
         // Only show this option if there are some enrolment methods.
         return count($this->get_all_enrolmentmethods($course->id)) > 0;
     }
 
+    /**
+     * Get javascript strings.
+     * @return array
+     */
     protected function get_javascript_strings() {
-        return array('enabled', 'any', 'valid');
+        return ['enabled', 'any', 'valid'];
     }
 }
