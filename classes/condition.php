@@ -49,7 +49,6 @@ require_once($CFG->dirroot.'/enrol/locallib.php');
  * @SuppressWarnings(PHPMD.ExcessiveClassComplexity)
  */
 class condition extends \core_availability\condition {
-
     /**
      * Constructor.
      *
@@ -107,31 +106,31 @@ class condition extends \core_availability\condition {
         $allow = true;
         // Get all enrolments of user.
         $userenrolments = $this->get_user_enrolments($course, $userid);
-        $userenrolids = array_column($userenrolments , 'enrolid');
+        $userenrolids = array_column($userenrolments, 'enrolid');
 
         if (!in_array($this->activeenrolid, $userenrolids)) {
             // If non exist matching...
             $allow = false;
         } else {
             switch ($this->activeenrolvalid) {
-                case 'enabled': {
+                case 'enabled':
                     // Don't check dates.
                     if ($userenrolments[$this->activeenrolid]->status != 0) {
                         // Bad case : user enrolment is disabled.
                         $allow = false;
                     }
                     break;
-                }
-                case 'valid': {
-                    if ($userenrolments[$this->activeenrolid]->status != 0 ||
+                case 'valid':
+                    if (
+                        $userenrolments[$this->activeenrolid]->status != 0 ||
                         (($userenrolments[$this->activeenrolid]->timestart > time()) ||
                         (($userenrolments[$this->activeenrolid]->timeend > 0) &&
-                            ($userenrolments[$this->activeenrolid]->timeend < time())))) {
+                            ($userenrolments[$this->activeenrolid]->timeend < time())))
+                    ) {
                         // Bad case : user enrolment is disabled, or we are out of dates.
                         $allow = false;
                     }
                     break;
-                }
             }
         }
         if ($not) {
@@ -168,18 +167,24 @@ class condition extends \core_availability\condition {
         }
 
         switch ($this->activeenrolvalid) {
-            case 'any': {
-                return get_string($not ? 'requires_notenrol' : 'requires_enrol',
-                        'availability_activeenrol', $name);
-            }
-            case 'enabled': {
-                return get_string($not ? 'requires_notenabledenrol' : 'requires_enabledenrol',
-                        'availability_activeenrol', $name);
-            }
-            case 'valid': {
-                return get_string($not ? 'requires_notvalidenrol' : 'requires_validenrol',
-                        'availability_activeenrol', $name);
-            }
+            case 'any':
+                return get_string(
+                    $not ? 'requires_notenrol' : 'requires_enrol',
+                    'availability_activeenrol',
+                    $name
+                );
+            case 'enabled':
+                return get_string(
+                    $not ? 'requires_notenabledenrol' : 'requires_enabledenrol',
+                    'availability_activeenrol',
+                    $name
+                );
+            case 'valid':
+                return get_string(
+                    $not ? 'requires_notvalidenrol' : 'requires_validenrol',
+                    'availability_activeenrol',
+                    $name
+                );
         }
     }
 
@@ -251,15 +256,21 @@ class condition extends \core_availability\condition {
         if (!$rec || !$rec->newitemid) {
             // If we are on the same course (e.g. duplicate) then we can just
             // use the existing one.
-            if ($DB->record_exists('enrol',
-                    ['id' => $this->activeenrolid, 'courseid' => $courseid])) {
+            if (
+                $DB->record_exists(
+                    'enrol',
+                    ['id' => $this->activeenrolid, 'courseid' => $courseid]
+                )
+            ) {
                 return false;
             }
             // Otherwise it's a warning.
             $this->activeenrolid = -1;
-            $logger->process('Restored item ('.$name.
+            $logger->process(
+                'Restored item ('.$name.
                     ') has availability condition on enrolment method that was not restored',
-                    \backup::LOG_WARNING);
+                \backup::LOG_WARNING
+            );
         } else {
             $this->activeenrolid = (int) $rec->newitemid;
         }
@@ -288,8 +299,12 @@ class condition extends \core_availability\condition {
      * @SuppressWarnings(PHPMD.CyclomaticComplexity)
      * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
-    public function filter_user_list(array $users, $not, info $info,
-            \core_availability\capability_checker $checker) {
+    public function filter_user_list(
+        array $users,
+        $not,
+        info $info,
+        \core_availability\capability_checker $checker
+    ) {
         // If the array is empty already, just return it.
         if (!$users) {
             return $users;
@@ -307,24 +322,22 @@ class condition extends \core_availability\condition {
             foreach ($userenrolments as $userenrolment) {
                 if ($this->activeenrolid === (int) $userenrolment->enrolid) {
                     switch ($this->activeenrolvalid) {
-                        case 'enabled': {
+                        case 'enabled':
                             if ($userenrolment->status == 0) {
                                 $allow = true;
                             }
                             break;
-                        }
-                        case 'valid': {
-                            if ($userenrolment->status == 0 &&
+                        case 'valid':
+                            if (
+                                $userenrolment->status == 0 &&
                                 $userenrolment->datestart > time() &&
                                     ($userenrolment->dateend <= time() || $userenrolment->dateend == 0)
-                                ) {
+                            ) {
                                 $allow = true;
                             }
                             break;
-                        }
-                        default: {
+                        default:
                             $allow = true;
-                        }
                     }
                     break;
                 }

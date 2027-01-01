@@ -47,3 +47,6 @@ Coding style: the header docblock of the PHP files is now followed by a single b
 
 2025022100 (X.X.0003) : Coding style: phpcs and phpmd fixes (docblocks, short arrays, language strings order, unused
 variables...). No functional change.
+
+2025022100 (X.X.0004) : Coding style: multi-line calls, class braces, control structures and switch cases now follow the
+PSR12 rules. No functional change.

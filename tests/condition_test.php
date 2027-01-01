@@ -108,14 +108,20 @@ final class condition_test extends advanced_testcase {
         // Check description.
         $information = $cond->get_description(false, false, $info);
         $information = \core_availability\info::format_info($information, $course);
-        $this->assertEquals(get_string('requires_activeenrol',
-                'availability_activeenrol', reset($manualuserenrolments)->enrolmentinstancename), $information);
+        $this->assertEquals(get_string(
+            'requires_activeenrol',
+            'availability_activeenrol',
+            reset($manualuserenrolments)->enrolmentinstancename
+        ), $information);
 
         // Check description with inverse condition.
         $information = $cond->get_description(true, true, $info);
         $information = \core_availability\info::format_info($information, $course);
-        $this->assertEquals(get_string('requires_notactiveenrol',
-                'availability_activeenrol', reset($manualuserenrolments)->enrolmentinstancename), $information);
+        $this->assertEquals(get_string(
+            'requires_notactiveenrol',
+            'availability_activeenrol',
+            reset($manualuserenrolments)->enrolmentinstancename
+        ), $information);
 
         // Check if available for a self enrolled user when the condition is manual enrolment.
         $info = new \core_availability\mock_info($course, $selfuser->id);

@@ -43,7 +43,6 @@ require_once($CFG->dirroot.'/enrol/locallib.php');
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class frontend extends \core_availability\frontend {
-
     /**
      * Get the initial parameters needed for JavaScript.
      *
@@ -54,8 +53,11 @@ class frontend extends \core_availability\frontend {
      * @return array
      * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
-    protected function get_javascript_init_params($course, ?\cm_info $cm = null,
-            ?\section_info $section = null) {
+    protected function get_javascript_init_params(
+        $course,
+        ?\cm_info $cm = null,
+        ?\section_info $section = null
+    ) {
         global $PAGE;
 
         $manager = new course_enrolment_manager($PAGE, $course);
@@ -95,8 +97,11 @@ class frontend extends \core_availability\frontend {
      * @return bool
      * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
-    protected function allow_add($course, ?\cm_info $cm = null,
-            ?\section_info $section = null) {
+    protected function allow_add(
+        $course,
+        ?\cm_info $cm = null,
+        ?\section_info $section = null
+    ) {
         // Only show this option if there are some enrolment methods.
         return count($this->get_all_enrolmentmethods($course->id)) > 0;
     }
